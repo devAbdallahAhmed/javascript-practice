@@ -1,0 +1,234 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Open Sans',
+    'Helvetica Neue',
+    sans-serif;
+}
+
+:root {
+  --bg-main: rgb(10, 2, 1);
+  --surface-btn: #381b1b;
+  --surface-btn-hover: #4d2525;
+  --danger: rgb(172, 10, 10);
+  --danger-hover: rgb(204, 16, 16);
+  --success: #046307;
+  --total-empty: #640404;
+  --text-light: #ffffff;
+  --text-dark: #111111;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-light);
+}
+
+.crud {
+  width: min(85%, 1100px);
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.crud .head {
+  text-align: center;
+  padding: 30px 20px;
+  margin: 20px 0;
+}
+
+.crud .head h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.crud .head p {
+  font-size: clamp(1.2rem, 3vw, 2.2rem);
+  font-weight: 500;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+
+/* Inputs */
+input {
+  border-radius: 8px;
+  height: 40px;
+  width: 100%;
+  margin: 6px 0;
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  color: var(--text-dark);
+  background-color: var(--text-light);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  text-align: center;
+  font-size: 16px;
+  text-transform: capitalize;
+  color: #444;
+}
+
+input:focus {
+  background-color: rgb(225, 225, 225);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  outline: none;
+}
+
+/* Price Row */
+.price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+#total {
+  background-color: var(--total-empty);
+  padding: 0 12px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  color: var(--text-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#total::before {
+  content: 'Total: ';
+}
+
+/* Buttons */
+button {
+  height: 40px;
+  width: 100%;
+  font-size: 18px;
+  border-radius: 12px;
+  margin: 12px 0;
+  background-color: var(--surface-btn);
+  color: var(--text-light);
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    letter-spacing 0.25s ease;
+}
+
+button:hover {
+  background-color: var(--surface-btn-hover);
+  border-color: var(--text-light);
+  letter-spacing: 0.8px;
+}
+
+.btnSearch {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.btnSearch button {
+  flex: 1;
+  width: auto;
+}
+
+/* Table */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+table {
+  color: var(--text-light);
+  width: 100%;
+  min-width: 720px;
+  text-align: center;
+  border-collapse: collapse;
+}
+
+table th {
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+th,
+td {
+  padding: 10px 6px;
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+table button {
+  margin: 0;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.update:hover,
+#update:hover {
+  background-color: var(--success);
+}
+
+.delete,
+#delete {
+  background-color: var(--danger);
+}
+
+.delete:hover,
+#delete:hover {
+  background-color: var(--danger-hover);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+  .price {
+    flex-wrap: wrap;
+  }
+
+  .price input {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  #total {
+    width: 100%;
+    text-align: center;
+  }
+
+  .btnSearch {
+    flex-direction: column;
+    gap: 0;
+  }
+}
